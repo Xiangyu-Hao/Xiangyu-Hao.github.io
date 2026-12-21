@@ -9,7 +9,7 @@ author_profile: true
   <div class="rc-heading">
     <div>
       <h2 id="research-carousel-title">Research highlights</h2>
-      <p>Selected figures and publications</p>
+      <p>Selected journal covers and publications</p>
     </div>
     <div class="rc-controls" hidden>
       <button class="rc-button" type="button" data-rc="prev" aria-label="Previous highlight" title="Previous highlight">&#8592;</button>
@@ -94,7 +94,7 @@ author_profile: true
 .research-carousel {
   --rc-accent: #47796f;
   --rc-border: rgba(110, 125, 130, .28);
-  --rc-gap: 14px;
+  --rc-gap: 12px;
   container-type: inline-size;
   margin: 1.5rem 0 2rem;
 }
@@ -156,67 +156,79 @@ author_profile: true
 .research-carousel .rc-track.rc-enhanced { scrollbar-width: none; }
 .research-carousel .rc-track.rc-enhanced::-webkit-scrollbar { display: none; }
 .research-carousel .rc-card {
-  flex: 0 0 100%;
+  flex: 0 0 calc((100% - var(--rc-gap)) / 2);
   min-width: 0;
   display: flex;
   flex-direction: column;
   scroll-snap-align: start;
   overflow: hidden;
   border: 1px solid var(--rc-border);
-  border-radius: 12px;
+  border-radius: 9px;
   text-decoration: none !important;
   color: inherit !important;
   box-shadow: 0 2px 8px rgba(30, 45, 48, .045);
   transition: border-color .2s, box-shadow .2s;
 }
-@container (min-width: 570px) {
-  .research-carousel .rc-card { flex-basis: calc((100% - var(--rc-gap)) / 2); }
+/* Portrait cover gallery: 2 / 3 / 4 cards according to content width. */
+@container (min-width: 560px) {
+  .research-carousel .rc-card { flex-basis: calc((100% - 2 * var(--rc-gap)) / 3); }
+}
+@container (min-width: 760px) {
+  .research-carousel .rc-card { flex-basis: calc((100% - 3 * var(--rc-gap)) / 4); }
 }
 @supports not (container-type: inline-size) {
-  @media (min-width: 1000px) {
-    .research-carousel .rc-card { flex-basis: calc((100% - var(--rc-gap)) / 2); }
+  @media (min-width: 850px) {
+    .research-carousel .rc-card { flex-basis: calc((100% - 2 * var(--rc-gap)) / 3); }
+  }
+  @media (min-width: 1200px) {
+    .research-carousel .rc-card { flex-basis: calc((100% - 3 * var(--rc-gap)) / 4); }
   }
 }
 .research-carousel .rc-card:hover {
   border-color: var(--rc-accent);
   box-shadow: 0 4px 15px rgba(30, 45, 48, .10);
 }
+/* Match portrait journal covers instead of a wide, shallow image box. */
 .research-carousel .rc-image {
-  height: 225px;
-  padding: 12px;
-  background: #fff;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  background: #f6f7f7;
   border-bottom: 1px solid var(--rc-border);
-  display: grid;
-  place-items: center;
   overflow: hidden;
 }
 .research-carousel .rc-image img {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
   height: 100%;
-  min-height: 0;
-  max-height: 201px;
+  max-width: none;
+  max-height: none;
+  padding: 6px;
   object-fit: contain;
+  object-position: center;
   border-radius: 0;
   margin: 0;
   transition: transform .3s ease;
 }
-.research-carousel .rc-card:hover img { transform: scale(1.025); }
+.research-carousel .rc-card:hover img { transform: scale(1.015); }
 .research-carousel .rc-caption {
   display: flex;
   flex: 1;
   flex-direction: column;
   gap: .35rem;
-  padding: .85rem .9rem;
+  padding: .65rem .7rem;
 }
 .research-carousel .rc-journal {
   font-size: .66rem;
   line-height: 1.35;
   font-weight: 600;
-  letter-spacing: .025em;
+  letter-spacing: .01em;
+  overflow-wrap: anywhere;
   opacity: .75;
 }
-.research-carousel .rc-title { font-size: .89rem; font-weight: 650; line-height: 1.42; }
+.research-carousel .rc-title { font-size: .82rem; font-weight: 650; line-height: 1.42; overflow-wrap: anywhere; }
 .research-carousel .rc-link { font-size: .71rem; margin-top: auto; padding-top: .25rem; opacity: .78; }
 .research-carousel .rc-card:hover .rc-link { text-decoration: underline; }
 .research-carousel .rc-footer {
@@ -256,6 +268,7 @@ author_profile: true
 <script>
 (function () {
   'use strict';
+  function initCarousel() {
   const root = document.getElementById('research-carousel');
   if (!root || root.dataset.ready) return;
   const track = root.querySelector('.rc-track');
@@ -353,6 +366,12 @@ author_profile: true
   track.classList.add('rc-enhanced');
   measure();
   setPlaying(playing);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initCarousel, { once: true });
+  } else {
+    initCarousel();
+  }
 })();
 </script>
 
