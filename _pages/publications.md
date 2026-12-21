@@ -60,11 +60,11 @@ author_profile: true
 
 ## 2026
 
-Zhang X, **Hao X**, Xiao J, Chiba H, Yuan X* (2026). <a href="https://doi.org/10.1002/ps.71164" target="_blank">Chromosome-level genome assembly of the common straight swift, _Parnara guttata_, provides insights into adaptive evolution on its rice host</a>. **_Pest Management Science_**. (Online)  
+Zhang X, **Hao X**, Xiao J, Chiba H, Yuan X* (2026). <a href="https://doi.org/10.1002/ps.71164" target="_blank">Chromosome-level genome assembly of the common straight swift, _Parnara guttata_, provides insights into adaptive evolution on its rice host</a>. **_Pest Management Science_**, 82(12), 11708–11722.  
 <a href="/files/Zhang_2026_PMS.pdf" target="_blank">PDF</a>  
 <span class="__dimensions_badge_embed__" data-doi="10.1002/ps.71164" data-hide-zero-citations="true" data-style="large_rectangle"></span>
 
-Cao S, Liu Y, Tong Z, **Hao X**, Huang S* (2026). <a href="https://doi.org/10.1111/jse.70085" target="_blank">Evolution of pheromone communication systems in noctuid moths: insights into biosynthesis, recognition, and divergence</a>. **_Journal of Systematics and Evolution_**. (Online)  
+Cao S, Liu Y, Tong Z, **Hao X**, Huang S* (2026). <a href="https://doi.org/10.1111/jse.70085" target="_blank">Evolution of pheromone communication systems in noctuid moths: insights into biosynthesis, recognition, and divergence</a>. **_Journal of Systematics and Evolution_**, 64(6),1157–1175. (Review)  
 <a href="/files/Cao_2026_JSE.pdf" target="_blank">PDF</a>  
 <span class="__dimensions_badge_embed__" data-doi="10.1111/jse.70085" data-hide-zero-citations="true" data-style="large_rectangle"></span>
 
